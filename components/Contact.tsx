@@ -1,75 +1,11 @@
 export default function Contact() {
     return (
-        <section
-            id="contact"
-            className="relative h-[140vh] max-h-[900px] w-full bg-[#0C0C0C]"
-        >
-            <div className="relative w-full container mx-auto">
-                {/* Background Video */}
-                <video
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    className="absolute w-[70%] right-[32px]"
-                >
-                    <source src="/illustration.webm" type="video/webm" />
-                </video>
-
-                <div className="absolute right-[350px] top-[150px] -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,rgba(126,87,255,0.38)_0%,rgba(126,87,255,0.12)_45%,transparent_72%)] blur-xl" />
-
-            </div>
-
-            {/* Main Content */}
-            <div className="relative z-20 h-full max-w-7xl mx-auto px-8 md:px-10 flex items-center">
-                <div className="max-w-2xl text-center lg:text-left">
-
-                    {/* Section Number */}
-                    <div className="section-num mb-4 block">
-                        05 · CONTACT
-                    </div>
-
-                    {/* Heading */}
-                    <h2 className="font-sans font-bold text-4xl md:text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.05] mb-5 text-white">
-                        Let&apos;s work{" "}
-                        <br />
-                        <span className="text-[var(--color-lime)] relative inline-block">
-                            together.
-                            <svg
-                                className="absolute left-0 -bottom-2 w-full"
-                                viewBox="0 0 220 18"
-                                fill="none"
-                            >
-                                <path
-                                    d="M4 14C48 4 98 2 216 10"
-                                    stroke="currentColor"
-                                    strokeWidth="4"
-                                    strokeLinecap="round"
-                                />
-                            </svg>
-                        </span>
-                    </h2>
-
-                    {/* Description */}
-                    <p className="text-[var(--color-muted)] text-sm md:text-base leading-relaxed mb-10 max-w-[400px] mx-auto lg:mx-0">
-                        Have a project in mind? I&apos;d love to help bring it to life.
-                    </p>
-
-                    {/* CTA */}
-                    <div className="flex items-center justify-center lg:justify-start">
-                        <a
-                            href="mailto:aman@dev.com"
-                            className="btn-lime group flex items-center gap-3 px-8 py-4 rounded-xl text-sm font-bold tracking-widest transition-all duration-300 hover:scale-105"
-                        >
-                            SEND A MESSAGE
-                            <span className="group-hover:translate-x-1 transition-transform">
-                                →
-                            </span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
+        <section id="contact" className="px-6 md:px-10 pt-28 pb-16 border-t border-white/10">
+            <p className="font-mono text-sm text-[#5b8cff] mb-6">05 — Contact</p>
+            <h2 className="text-5xl md:text-[9rem] font-semibold tracking-tighter leading-[0.92]">Let’s build<br />something.</h2>
+            <a href="mailto:syednaveedabs@gmail.com" className="group mt-12 inline-flex items-center gap-4 text-2xl md:text-5xl font-medium border-b border-white/30 pb-2 hover:text-[#5b8cff] hover:border-[#5b8cff] transition-colors">
+                syednaveedabs@gmail.com <span className="transition-transform group-hover:translate-x-2 group-hover:-translate-y-2">↗</span>
+            </a>
         </section>
     );
 }

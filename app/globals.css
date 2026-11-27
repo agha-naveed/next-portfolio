@@ -16,12 +16,10 @@
   --animate-slideImage: slideImage 6s ease-in-out forwards;
 }
 
-* {
-  cursor: none !important;
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--color-bg);
+  background: #0a0a0a;
   font-family: var(--font-sans);
   color: white;
   overflow-x: hidden;
