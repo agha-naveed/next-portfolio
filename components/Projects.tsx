@@ -293,6 +293,37 @@ export default function Projects() {
         },
         {
             num: "03",
+            title: "Balti Bite",
+            category: "MOBILE APP",
+            desc: "A cloud kitchen mobile app for ordering authentic Balti cuisine. Customers can browse the menu, customize orders, and track them in real time, backed by a full MERN stack API and optimized media delivery, then packaged as a native app with Capacitor.",
+            tags: ["MongoDB", "Express.js", "React", "Node.js", "Capacitor", "Cloudinary"],
+            images: [
+                "/balti-bite/1.png",
+                "/balti-bite/2.png",
+                "/balti-bite/3.png",
+                "/balti-bite/4.png",
+            ],
+            color: "#ff5c5c",
+            isMobileView: true,
+            url: "https://your-balti-bite-link.com"
+        },
+        {
+            num: "04",
+            title: "Apricot Disease Detection",
+            category: "AI / DEEP LEARNING",
+            desc: "A deep learning system that detects and classifies diseases on apricot leaves and fruit in real time using YOLOv8. Built to help farmers in Gilgit-Baltistan catch problems early and protect their harvest.",
+            tags: ["YOLOv8", "Python", "PyTorch", "Deep Learning", "Computer Vision"],
+            images: [
+                "/apricot-detection/1.png",
+                "/apricot-detection/2.png",
+                "/apricot-detection/3.png",
+            ],
+            color: "#c77dff",
+            isMobileView: false,
+            url: "https://github.com/your-username/apricot-disease-detection"
+        },
+        {
+            num: "05",
             title: "Online Quran Academy",
             category: "WEBSITE",
             desc: "A modern, performant web platform dedicated to online Quranic and Islamic education. Built with Plain HTML, CSS, JS and TailwindCSS to ensure a lightning-fast, fully responsive, and accessible experience for students across all devices, efficiently deployed via cPanel.",
