@@ -2,68 +2,50 @@
 import { useState } from "react";
 import Image from "next/image";
 
-const projects = [
-    { title: "Vextor AI", category: "Desktop IDE", url: "https://vextor.vercel.app",
-      desc: "An intelligent desktop IDE built from scratch for speed, focus and local offline coding workflows with optimized native performance.",
-      tags: ["React", "Electron.js", "GoLang", "Rust", "NeonDB", "TailwindCSS"],
-      images: ["/vextor/1.png", "/vextor/2.png", "/vextor/3.png", "/vextor/4.png", "/vextor/5.png"] },
-    { title: "EchoUp", category: "Social platform", url: "https://echoup.vercel.app",
-      desc: "A social platform with built-in AI, immersive interactions and a backend designed for thousands of concurrent events.",
-      tags: ["Next.js", "Supabase", "Redis", "FastAPI", "Cloudinary", "Docker"],
-      images: ["/echoup/1.jpg", "/echoup/2.jpg", "/echoup/3.jpg", "/echoup/4.jpg"] },
-    { title: "Online Quran Academy", category: "Website", url: "http://shiaquranpak.com/",
-      desc: "A fast, responsive platform for online Quranic and Islamic education, built with HTML, CSS, JS and Tailwind, deployed on cPanel.",
-      tags: ["HTML/CSS/JS", "TailwindCSS", "cPanel"],
-      images: ["/quran-academy/full-1.png", "/quran-academy/full-2.png", "/quran-academy/full-3.png", "/quran-academy/full-4.png"] },
-    { title: "Balti Bite", category: "Mobile app", url: "https://your-balti-bite-link.com", phone: true,
-      desc: "A cloud kitchen app for ordering authentic Balti cuisine, powered by a MERN API and packaged as a native app with Capacitor.",
-      tags: ["MongoDB", "Express.js", "React", "Node.js", "Capacitor", "Cloudinary"],
-      images: ["/balti-bite/1.png", "/balti-bite/2.png", "/balti-bite/3.png", "/balti-bite/4.png"] },
-    { title: "Apricot Disease Detection", category: "AI / Deep learning", url: "https://github.com/your-username/apricot-disease-detection",
-      desc: "A YOLOv8 computer-vision system that detects and classifies diseases on apricot leaves and fruit so farmers can act early.",
-      tags: ["YOLOv8", "Python", "PyTorch", "Computer Vision"],
-      images: ["/apricot-detection/1.png", "/apricot-detection/2.png", "/apricot-detection/3.png"] },
-];
+export type Project = { name: string; line: string; url: string; tags: string; images: string[]; phone?: boolean; dark?: boolean };
 
-function Card({ p, i }: { p: (typeof projects)[number]; i: number }) {
-    const [idx, setIdx] = useState(0);
-    return (
-        <div className="lg:sticky mb-10 lg:mb-[12vh]" style={{ top: `${96 + i * 20}px` }}>
-            <article className="grid lg:grid-cols-[1.35fr_1fr] rounded-3xl border border-white/10 bg-[#111113] overflow-hidden shadow-2xl shadow-black/60">
-                <div className="relative bg-[#18181b] p-4 md:p-6">
-                    <div className={`relative overflow-hidden rounded-xl border border-white/10 ${p.phone ? "aspect-[9/16] max-h-[520px] mx-auto" : "aspect-[16/10]"}`}>
-                        <Image key={p.images[idx]} src={p.images[idx]} alt={`${p.title} screenshot ${idx + 1}`} fill sizes="(max-width:1024px) 100vw, 55vw" className="object-cover object-top" />
-                    </div>
-                    <div className="mt-4 flex justify-center gap-2">
-                        {p.images.map((_, k) => (
-                            <button key={k} onClick={() => setIdx(k)} aria-label={`Screenshot ${k + 1}`} className={`h-1.5 rounded-full transition-all ${k === idx ? "w-8 bg-[#5b8cff]" : "w-3 bg-white/25 hover:bg-white/50"}`} />
-                        ))}
-                    </div>
-                </div>
-                <div className="p-8 md:p-10 flex flex-col">
-                    <div className="flex items-center justify-between font-mono text-xs text-white/40">
-                        <span>{p.category}</span><span>0{i + 1} / 0{projects.length}</span>
-                    </div>
-                    <h3 className="mt-8 text-4xl md:text-5xl font-semibold tracking-tighter leading-[1]">{p.title}</h3>
-                    <p className="mt-5 text-white/60 leading-relaxed">{p.desc}</p>
-                    <ul className="mt-6 flex flex-wrap gap-2">
-                        {p.tags.map((t) => <li key={t} className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/70">{t}</li>)}
-                    </ul>
-                    <a href={p.url} target="_blank" rel="noreferrer" className="group mt-auto pt-10 inline-flex items-center gap-3 text-lg font-medium hover:text-[#5b8cff] transition-colors">
-                        View project <span className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
-                    </a>
-                </div>
-            </article>
+function Row({ p, flip }: { p: Project; flip: boolean }) {
+  const [n, setN] = useState(0);
+  const has = p.images.length > 0;
+  return (
+    <article className={`grid items-center gap-8 ${has ? "lg:grid-cols-5 lg:gap-14" : "rounded-3xl bg-mist p-8 md:p-12"}`}>
+      {has && (
+        <div className={`min-w-0 lg:col-span-3 ${flip ? "lg:order-2" : ""}`}>
+          <div className={p.phone ? "rounded-3xl bg-mist py-8" : "overflow-hidden rounded-2xl border border-black/10 shadow-2xl shadow-black/10"}>
+            {!p.phone && (
+              <div aria-hidden className="flex gap-1.5 bg-mist px-4 py-3">
+                {[0, 1, 2].map((i) => <span key={i} className="size-2.5 rounded-full bg-black/15" />)}
+              </div>
+            )}
+            <div className={`relative ${p.phone ? "mx-auto aspect-[9/19] w-56 overflow-hidden rounded-[2rem] border-8 border-ink" : "aspect-[16/10]"}`}>
+              <Image key={p.images[n]} src={p.images[n]} alt={`${p.name}, screen ${n + 1}`} fill sizes="(max-width:1024px) 100vw, 660px" className="object-cover object-top" />
+            </div>
+          </div>
+          <div className="mt-4 flex justify-center gap-2">
+            {p.images.map((src, i) => (
+              <button key={src} onClick={() => setN(i)} aria-label={`Show screen ${i + 1}`} aria-pressed={i === n}
+                className={`relative h-11 w-16 overflow-hidden rounded-lg ring-2 ${i === n ? "ring-blue" : "ring-transparent opacity-50 hover:opacity-100"}`}>
+                <Image src={src} alt="" fill sizes="64px" className="object-cover object-top" />
+              </button>
+            ))}
+          </div>
         </div>
-    );
+      )}
+      <div className={has ? "lg:col-span-2" : ""}>
+        <h3 className="text-3xl font-semibold tracking-tight md:text-4xl">{p.name}</h3>
+        <p className="mt-3 text-xl text-soft">{p.line}</p>
+        <p className="mt-6 border-t border-black/10 pt-4 text-sm text-soft">{p.tags}</p>
+        {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="mt-6 inline-block rounded-full bg-ink px-6 py-2.5 text-white">Visit site</a>}
+      </div>
+    </article>
+  );
 }
 
-export default function Projects() {
-    return (
-        <section id="projects" className="px-6 md:px-10 py-28">
-            <p className="font-mono text-sm text-[#5b8cff] mb-4">01 — Selected work</p>
-            <h2 className="text-5xl md:text-8xl font-semibold tracking-tighter mb-16">Projects</h2>
-            {projects.map((p, i) => <Card key={p.title} p={p} i={i} />)}
-        </section>
-    );
+export default function Projects({ items }: { items: Project[] }) {
+  return (
+    <section id="work" className="mx-auto max-w-6xl space-y-28 px-5 py-20">
+      <h2 className="text-center text-4xl font-semibold tracking-tight md:text-6xl">Selected work.</h2>
+      {items.map((p, i) => <Row key={p.name} p={p} flip={i % 2 === 1} />)}
+    </section>
+  );
 }

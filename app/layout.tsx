@@ -1,19 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-// 1. Optimize Fonts for the new design (No CLS, better SEO performance)
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400", "500", "700"],
-});
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 // 2. Your custom SEO & Metadata
 export const metadata: Metadata = {
@@ -75,7 +64,7 @@ export const metadata: Metadata = {
 
 // 3. Updated Viewport to match the new dark theme
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -86,7 +75,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <head>
         <script
           type="application/ld+json"
@@ -113,7 +102,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased bg-[#0a0a0a] text-white font-sans`}
+        className={`${inter.variable} font-sans antialiased`}
       >
         {children}
       </body>
