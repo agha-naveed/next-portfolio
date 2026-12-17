@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import Awards from "@/components/Awards";
@@ -40,15 +40,7 @@ export default function Home() {
       </header>
 
       <main id="top">
-        <section className="px-5 pb-16 pt-20 text-center md:pt-28">
-          <Image src="/dp.png" alt="Syed Naveed Abbas" width={112} height={112} priority className="mx-auto size-28 rounded-full object-cover" />
-          <h1 className="mx-auto mt-8 max-w-4xl text-5xl font-semibold tracking-tighter md:text-8xl">Software, carefully made.</h1>
-          <p className="mx-auto mt-6 max-w-xl text-xl text-soft md:text-2xl">Syed Naveed Abbas. Full-stack engineer building web, mobile and AI products.</p>
-          <div className="mt-8 flex items-center justify-center gap-6">
-            <a href="#work" className="rounded-full bg-blue px-6 py-3 text-white">See the work</a>
-            <a href="#contact" className="text-blue hover:underline">Get in touch</a>
-          </div>
-        </section>
+        <Hero />
 
         <Projects items={projects} />
 
