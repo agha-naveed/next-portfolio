@@ -16,7 +16,7 @@ const projects = [
   { name: "Apricot Disease Detection", line: "Helping farmers spot disease early.", url: "", images: [...shots("apricot-disease-detection", 3, "jpg")
   ] as string[],
     tags: "YOLOv8, Python, PyTorch, computer vision" },
-    { name: "Online Quran Academy", line: "Islamic education, fast on any screen.", url: "http://shiaquranpak.com/",
+    { name: "Online Quran Academy", line: "Islamic education, fast on any screen.", url: "https://www.hifzquranclasses.com/",
     images: shots("quran-academy", 4, "png", "full-"), tags: "HTML, CSS, JavaScript, Tailwind CSS" },
 ];
 
