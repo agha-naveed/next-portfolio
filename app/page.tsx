@@ -11,12 +11,13 @@ const projects = [
     images: shots("vextor", 5, "png"), tags: "React, Electron, GoLang, Rust, NeonDB" },
   { name: "EchoUp", line: "A social platform with AI built in.", url: "https://echoup.vercel.app",
     images: shots("echoup", 4, "jpg"), tags: "Next.js, Supabase, Redis, FastAPI, Docker" },
-  { name: "Online Quran Academy", line: "Islamic education, fast on any screen.", url: "http://shiaquranpak.com/",
-    images: shots("quran-academy", 4, "png", "full-"), tags: "HTML, CSS, JavaScript, Tailwind CSS" },
   { name: "Balti Bite", line: "Balti food, ordered from your phone.", url: "", phone: true,
     images: [...shots("balti-bite", 3, "jpg"), "/balti-bite/4.png"], tags: "MongoDB, Express.js, React, Node.js, Capacitor" },
-  { name: "Apricot Disease Detection", line: "Helping farmers spot disease early.", url: "", images: [] as string[],
+  { name: "Apricot Disease Detection", line: "Helping farmers spot disease early.", url: "", images: [...shots("apricot-disease-detection", 3, "jpg")
+  ] as string[],
     tags: "YOLOv8, Python, PyTorch, computer vision" },
+    { name: "Online Quran Academy", line: "Islamic education, fast on any screen.", url: "http://shiaquranpak.com/",
+    images: shots("quran-academy", 4, "png", "full-"), tags: "HTML, CSS, JavaScript, Tailwind CSS" },
 ];
 
 const jobs = [
