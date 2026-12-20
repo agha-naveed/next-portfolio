@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { motion } from "framer-motion";
+import { Rise } from "./Reveal";
 import type { IconType } from "react-icons";
 import {
   SiJavascript, SiTypescript, SiPython, SiHtml5, SiCss, SiReact, SiNextdotjs, SiTailwindcss, SiCapacitor, SiElectron,
@@ -25,7 +27,7 @@ export default function Skills() {
   const [active, setActive] = useState(0);
   return (
     <div className="text-center">
-      <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">What I build with.</h2>
+      <Rise className="text-4xl font-semibold tracking-tight md:text-6xl">What I build with.</Rise>
       <div className="mt-10 inline-flex flex-wrap justify-center gap-1 rounded-3xl bg-mist p-1.5">
         {groups.map(([group], i) => (
           <button key={group} type="button" aria-pressed={i === active} onClick={() => setActive(i)}
@@ -34,12 +36,14 @@ export default function Skills() {
           </button>
         ))}
       </div>
-      <ul className="mt-14 flex min-h-72 flex-wrap content-center items-center justify-center gap-x-6 gap-y-10 md:gap-x-14">
-        {groups[active][1].map(([name, Icon, color]) => (
-          <li key={name} className="flex w-28 flex-col items-center gap-5 md:w-32">
+      {/* Keyed by tab so the icons play in again each time the person switches groups. */}
+      <ul key={active} className="mt-14 flex min-h-72 flex-wrap content-center items-center justify-center gap-x-6 gap-y-10 md:gap-x-14">
+        {groups[active][1].map(([name, Icon, color], i) => (
+          <motion.li key={name} className="no-motion flex w-28 flex-col items-center gap-5 md:w-32"
+            initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}>
             <Icon aria-hidden className="size-16 md:size-20" style={{ color }} />
             <span className="font-medium">{name}</span>
-          </li>
+          </motion.li>
         ))}
       </ul>
     </div>
@@ -51,12 +55,12 @@ function Python () { return <svg xmlns="http://www.w3.org/2000/svg" className="s
 	<path d="M0 0h256v255H0z" fill="none" />
 	<defs>
 		<linearGradient id="SVGg39WleeP" x1="12.959%" x2="79.639%" y1="12.039%" y2="78.201%">
-			<stop offset="0%" stop-color="#387eb8" />
-			<stop offset="100%" stop-color="#366994" />
+			<stop offset="0%" stopColor="#387eb8" />
+			<stop offset="100%" stopColor="#366994" />
 		</linearGradient>
 		<linearGradient id="SVGlXoRkc4T" x1="19.128%" x2="90.742%" y1="20.579%" y2="88.429%">
-			<stop offset="0%" stop-color="#ffe052" />
-			<stop offset="100%" stop-color="#ffc331" />
+			<stop offset="0%" stopColor="#ffe052" />
+			<stop offset="100%" stopColor="#ffc331" />
 		</linearGradient>
 	</defs>
 	<path fill="url(#SVGg39WleeP)" d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.417 36.21 63.097 36.21 63.097h21.61v-30.356s-1.165-36.21 35.632-36.21h61.362s34.475.557 34.475-33.319V33.97S194.67.072 126.916.072M92.802 19.66a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.13" />

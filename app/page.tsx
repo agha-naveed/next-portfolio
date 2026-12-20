@@ -2,21 +2,44 @@ import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import Awards from "@/components/Awards";
+import { Rise } from "@/components/Reveal";
 
 const shots = (dir: string, n: number, ext: string, prefix = "") =>
   Array.from({ length: n }, (_, i) => `/${dir}/${prefix}${i + 1}.${ext}`);
 
 const projects = [
-  { name: "Vextor AI", line: "An IDE built for focus. Even offline.", url: "https://vextor.vercel.app", dark: true,
+  { name: "Vextor AI", line: "An IDE built for focus. Even offline.",
+    built: [
+      "Built the editor as an Electron desktop app with a React interface, so the whole IDE runs on your machine.",
+      "Kept heavy work out of the UI thread by moving it into Go and Rust services, so typing stays responsive while the AI works.",
+      "Designed the AI features to keep working with no connection, and sync account data through NeonDB when you are online.",
+    ], url: "https://vextor.vercel.app", dark: true,
     images: shots("vextor", 5, "png"), tags: "React, Electron, GoLang, Rust, NeonDB" },
-  { name: "EchoUp", line: "A social platform with AI built in.", url: "https://echoup.vercel.app",
+  { name: "EchoUp", line: "A social platform with AI built in.",
+    built: [
+      "Split the product into a Next.js front end and a FastAPI service that runs the AI features.",
+      "Used Redis to cache frequently read data, so feeds load quickly under repeat traffic.",
+      "Handled auth and storage with Supabase, and packaged every service in Docker so the stack starts the same way everywhere.",
+    ], url: "https://echoup.vercel.app",
     images: shots("echoup", 4, "jpg"), tags: "Next.js, Supabase, Redis, FastAPI, Docker" },
-  { name: "Balti Bite", line: "Balti food, ordered from your phone.", url: "", phone: true,
+  { name: "Balti Bite", line: "Balti food, ordered from your phone.",
+    built: [
+      "Built the ordering API on Express and MongoDB, covering the menu, the cart and order tracking.",
+      "Wrapped the React web app with Capacitor, so one codebase ships as a phone app instead of two.",
+    ], url: "", phone: true,
     images: [...shots("balti-bite", 3, "jpg"), "/balti-bite/4.png"], tags: "MongoDB, Express.js, React, Node.js, Capacitor" },
-  { name: "Apricot Disease Detection", line: "Helping farmers spot disease early.", url: "", images: [...shots("apricot-disease-detection", 3, "jpg")
+  { name: "Apricot Disease Detection", line: "Helping farmers spot disease early.",
+    built: [
+      "Trained a YOLOv8 object-detection model in PyTorch to find disease in photos of apricot crops.",
+      "Built the Python pipeline that turns a farmer's photo into a detection result.",
+    ], url: "", images: [...shots("apricot-disease-detection", 3, "jpg")
   ] as string[],
     tags: "YOLOv8, Python, PyTorch, computer vision" },
-    { name: "Online Quran Academy", line: "Islamic education, fast on any screen.", url: "https://www.hifzquranclasses.com/",
+    { name: "Online Quran Academy", line: "Islamic education, fast on any screen.",
+    built: [
+      "Hand-built the site in HTML, CSS and JavaScript with Tailwind and no framework, so pages stay light on slow connections.",
+      "Laid it out mobile first, so it reads the same on a phone as on a desktop.",
+    ], url: "https://www.hifzquranclasses.com/",
     images: shots("quran-academy", 4, "png", "full-"), tags: "HTML, CSS, JavaScript, Tailwind CSS" },
 ];
 
@@ -33,7 +56,7 @@ const links = [["GitHub", "https://github.com/agha-naveed"], ["LinkedIn", "https
 export default function Home() {
   return (
     <>
-      <header className="sticky top-0 z-10 border-b border-black/5 bg-white/75 backdrop-blur-xl">
+      <header className="intro-header sticky top-0 z-10 border-b border-black/5 bg-white/75 backdrop-blur-xl">
         <nav className="mx-auto flex h-12 max-w-5xl items-center justify-between px-5 text-sm">
           <a href="#top" className="font-semibold">Agha Naveed</a>
           <div className="flex gap-6"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
@@ -48,7 +71,7 @@ export default function Home() {
         <section id="about" className="mx-auto max-w-5xl px-5 py-28">
           <Skills />
 
-          <h2 className={`${h2} mt-28`}>Experience.</h2>
+          <Rise className={`${h2} mt-28`}>Experience.</Rise>
           <ul className="mt-12 divide-y divide-black/10">
             {jobs.map(([role, org, date]) => (
               <li key={org} className="grid gap-1 py-6 md:grid-cols-[1fr_auto]">
@@ -61,7 +84,7 @@ export default function Home() {
         </section>
 
         <section id="contact" className="bg-mist px-5 py-28 text-center">
-          <h2 className={h2}>Let’s work together.</h2>
+          <Rise className={h2}>Let’s work together.</Rise>
           <a href="mailto:syednaveedabs@gmail.com" className="mt-8 inline-block break-all text-xl text-blue hover:underline md:text-3xl">syednaveedabs@gmail.com</a>
         </section>
       </main>

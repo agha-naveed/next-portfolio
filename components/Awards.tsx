@@ -1,3 +1,5 @@
+import { Rise } from "./Reveal";
+
 const years = [
   { year: "2025", wins: [
     ["Speed Programming", "Mega Tech Explosion, Public College Skardu", "1st place"],
@@ -12,7 +14,7 @@ const years = [
 export default function Awards() {
   return (
     <section id="awards" className="mx-auto max-w-5xl py-24">
-      <h2 className="text-center text-4xl font-semibold tracking-tight md:text-6xl">Honors.</h2>
+      <Rise className="text-center text-4xl font-semibold tracking-tight md:text-6xl">Honors.</Rise>
       <div className="mt-16">
         {years.map((y) => (
           <div key={y.year} className="grid gap-4 border-t border-ink py-10 md:grid-cols-[14rem_1fr]">

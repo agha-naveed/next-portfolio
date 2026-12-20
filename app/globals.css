@@ -10,3 +10,13 @@ html { scroll-behavior: smooth; scroll-padding-top: 3.5rem; }
 body { background: #fff; color: var(--color-ink); }
 :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Entrance for the sticky header: it fades in once the hero panel has opened. */
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+.intro-header { animation: intro-fade 0.8s 1s both cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* People who prefer reduced motion get the finished page straight away. */
+@media (prefers-reduced-motion: reduce) {
+  .intro-header { animation: none; }
+  .no-motion { clip-path: none !important; transform: none !important; opacity: 1 !important; }
+}
