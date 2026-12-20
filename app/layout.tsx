@@ -77,6 +77,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Without JavaScript nothing would reveal the content that GSAP animates in, so show it all. */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html: "<style>.pre-panel,.pre-wipe{clip-path:none!important}.pre-rise{transform:none!important}.pre-fade{opacity:1!important}</style>",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

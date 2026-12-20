@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { gsap, NO_PREF, useGSAP } from "@/lib/anim";
 import { Rise } from "./Reveal";
 import type { IconType } from "react-icons";
 import {
@@ -25,6 +25,18 @@ const groups: [string, [string, IconType, string?][]][] = [
 
 export default function Skills() {
   const [active, setActive] = useState(0);
+  const list = useRef<HTMLUListElement>(null);
+  const first = useRef(true);
+
+  // Icons play in again each time the person switches groups (not on first load).
+  useGSAP(() => {
+    if (first.current) { first.current = false; return; }
+    const mm = gsap.matchMedia();
+    mm.add(NO_PREF, () => {
+      gsap.fromTo(list.current!.children, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, stagger: 0.05, ease: "power3.out" });
+    });
+    return () => mm.revert();
+  }, { dependencies: [active], scope: list });
   return (
     <div className="text-center">
       <Rise className="text-4xl font-semibold tracking-tight md:text-6xl">What I build with.</Rise>
@@ -36,14 +48,12 @@ export default function Skills() {
           </button>
         ))}
       </div>
-      {/* Keyed by tab so the icons play in again each time the person switches groups. */}
-      <ul key={active} className="mt-14 flex min-h-72 flex-wrap content-center items-center justify-center gap-x-6 gap-y-10 md:gap-x-14">
-        {groups[active][1].map(([name, Icon, color], i) => (
-          <motion.li key={name} className="no-motion flex w-28 flex-col items-center gap-5 md:w-32"
-            initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}>
+      <ul ref={list} className="mt-14 flex min-h-72 flex-wrap content-center items-center justify-center gap-x-6 gap-y-10 md:gap-x-14">
+        {groups[active][1].map(([name, Icon, color]) => (
+          <li key={name} className="flex w-28 flex-col items-center gap-5 md:w-32">
             <Icon aria-hidden className="size-16 md:size-20" style={{ color }} />
             <span className="font-medium">{name}</span>
-          </motion.li>
+          </li>
         ))}
       </ul>
     </div>

@@ -11,12 +11,10 @@ body { background: #fff; color: var(--color-ink); }
 :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* Entrance for the sticky header: it fades in once the hero panel has opened. */
-@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
-.intro-header { animation: intro-fade 0.8s 1s both cubic-bezier(0.16, 1, 0.3, 1); }
-
-/* People who prefer reduced motion get the finished page straight away. */
-@media (prefers-reduced-motion: reduce) {
-  .intro-header { animation: none; }
-  .no-motion { clip-path: none !important; transform: none !important; opacity: 1 !important; }
+/* Hidden start states for the GSAP entrances. GSAP removes them (see lib/anim.ts); reduced-motion visitors never get them. */
+@media (prefers-reduced-motion: no-preference) {
+  .pre-panel { clip-path: inset(36% 24% 36% 24% round 2rem); }
+  .pre-rise { transform: translateY(115%); }
+  .pre-fade { opacity: 0; }
+  .pre-wipe { clip-path: inset(0 0 100% 0); }
 }

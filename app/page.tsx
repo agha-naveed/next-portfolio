@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import Awards from "@/components/Awards";
+import SiteHeader from "@/components/SiteHeader";
 import { Rise } from "@/components/Reveal";
 
 const shots = (dir: string, n: number, ext: string, prefix = "") =>
@@ -56,12 +57,7 @@ const links = [["GitHub", "https://github.com/agha-naveed"], ["LinkedIn", "https
 export default function Home() {
   return (
     <>
-      <header className="intro-header sticky top-0 z-10 border-b border-black/5 bg-white/75 backdrop-blur-xl">
-        <nav className="mx-auto flex h-12 max-w-5xl items-center justify-between px-5 text-sm">
-          <a href="#top" className="font-semibold">Agha Naveed</a>
-          <div className="flex gap-6"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main id="top">
         <Hero />
