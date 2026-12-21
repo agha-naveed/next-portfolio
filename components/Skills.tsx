@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
-import { gsap, NO_PREF, useGSAP } from "@/lib/anim";
-import { Rise } from "./Reveal";
+import { gsap, NO_PREF, unhide, useGSAP } from "@/lib/anim";
+import { Heading } from "./Reveal";
 import type { IconType } from "react-icons";
 import {
   SiJavascript, SiTypescript, SiPython, SiHtml5, SiCss, SiReact, SiNextdotjs, SiTailwindcss, SiCapacitor, SiElectron,
@@ -28,18 +28,24 @@ export default function Skills() {
   const list = useRef<HTMLUListElement>(null);
   const first = useRef(true);
 
-  // Icons play in again each time the person switches groups (not on first load).
+  // The icons slide up one after another: when the list first scrolls into view, and again on every tab switch.
   useGSAP(() => {
-    if (first.current) { first.current = false; return; }
     const mm = gsap.matchMedia();
     mm.add(NO_PREF, () => {
-      gsap.fromTo(list.current!.children, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, stagger: 0.05, ease: "power3.out" });
+      const ul = list.current!;
+      const isFirst = first.current;
+      first.current = false;
+      gsap.fromTo(ul.children, { opacity: 0, y: 48 }, {
+        opacity: 1, y: 0, duration: 0.8, ease: "expo.out", stagger: 0.06,
+        scrollTrigger: isFirst ? { trigger: ul, start: "top 88%", once: true } : undefined,
+      });
+      unhide(ul);
     });
     return () => mm.revert();
   }, { dependencies: [active], scope: list });
   return (
     <div className="text-center">
-      <Rise className="text-4xl font-semibold tracking-tight md:text-6xl">What I build with.</Rise>
+      <Heading className="text-4xl font-semibold tracking-tight md:text-6xl">What I build with.</Heading>
       <div className="mt-10 inline-flex flex-wrap justify-center gap-1 rounded-3xl bg-mist p-1.5">
         {groups.map(([group], i) => (
           <button key={group} type="button" aria-pressed={i === active} onClick={() => setActive(i)}
@@ -48,10 +54,10 @@ export default function Skills() {
           </button>
         ))}
       </div>
-      <ul ref={list} className="mt-14 flex min-h-72 flex-wrap content-center items-center justify-center gap-x-6 gap-y-10 md:gap-x-14">
+      <ul ref={list} className="pre-icons mt-14 flex min-h-72 flex-wrap content-center items-center justify-center gap-x-6 gap-y-10 md:gap-x-14">
         {groups[active][1].map(([name, Icon, color]) => (
           <li key={name} className="flex w-28 flex-col items-center gap-5 md:w-32">
-            <Icon aria-hidden className="size-16 md:size-20" style={{ color }} />
+            <Icon aria-hidden className="size-16 transition-transform duration-300 hover:-translate-y-2 md:size-20" style={{ color }} />
             <span className="font-medium">{name}</span>
           </li>
         ))}

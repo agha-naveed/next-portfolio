@@ -10,7 +10,7 @@ export default function SiteHeader() {
     const mm = gsap.matchMedia();
     mm.add(NO_PREF, () => {
       unhide(root.current!);
-      gsap.fromTo(root.current, { opacity: 0 }, { opacity: 1, duration: 0.8, delay: 1.2, ease: "power3.out" });
+      gsap.fromTo(root.current, { opacity: 0 }, { opacity: 1, duration: 0.8, delay: 1.1, ease: "power3.out" });
     });
     return () => mm.revert();
   }, { scope: root });

@@ -80,7 +80,7 @@ export default function RootLayout({
         {/* Without JavaScript nothing would reveal the content that GSAP animates in, so show it all. */}
         <noscript
           dangerouslySetInnerHTML={{
-            __html: "<style>.pre-panel,.pre-wipe{clip-path:none!important}.pre-rise{transform:none!important}.pre-fade{opacity:1!important}</style>",
+            __html: "<style>.pre-panel{clip-path:none!important}.pre-fade,.pre-img{opacity:1!important}.pre-icons>li,.pre-group [data-slide]{opacity:1!important}</style>",
           }}
         />
         <script

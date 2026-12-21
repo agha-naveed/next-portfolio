@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { Rise, Wipe } from "./Reveal";
+import { Fade, Heading } from "./Reveal";
+import SlideImage from "./SlideImage";
 
 export type Project = { name: string; line: string; built: string[]; url: string; tags: string; images: string[]; phone?: boolean; dark?: boolean };
 
@@ -9,19 +10,21 @@ function Row({ p, flip }: { p: Project; flip: boolean }) {
   const [n, setN] = useState(0);
   const has = p.images.length > 0;
   return (
-    <article className={`grid items-center gap-8 ${has ? "lg:grid-cols-5 lg:gap-14" : "rounded-3xl bg-mist p-8 md:p-12"}`}>
+    <Fade as="article" className={`grid items-center gap-8 ${has ? "lg:grid-cols-5 lg:gap-14" : "rounded-3xl bg-mist p-8 md:p-12"}`}>
       {has && (
         <div className={`min-w-0 lg:col-span-3 ${flip ? "lg:order-2" : ""}`}>
-          <Wipe className={p.phone ? "rounded-3xl bg-mist py-8" : "overflow-hidden rounded-2xl border border-black/10 shadow-2xl shadow-black/10"}>
+          <div className={p.phone ? "rounded-3xl bg-mist py-8" : "overflow-hidden rounded-2xl border border-black/10 shadow-2xl shadow-black/10"}>
             {!p.phone && (
               <div aria-hidden className="flex gap-1.5 bg-mist px-4 py-3">
                 {[0, 1, 2].map((i) => <span key={i} className="size-2.5 rounded-full bg-black/15" />)}
               </div>
             )}
-            <div className={`relative ${p.phone ? "mx-auto aspect-[9/19] w-56 overflow-hidden rounded-[2rem] border-8 border-ink" : "aspect-[16/10]"}`}>
-              <Image key={p.images[n]} src={p.images[n]} alt={`${p.name}, screen ${n + 1}`} fill sizes="(max-width:1024px) 100vw, 660px" className="object-cover object-top" />
+            <div className={`relative overflow-hidden ${p.phone ? "mx-auto aspect-[9/19] w-56 rounded-[2rem] border-8 border-ink" : "aspect-[16/10]"}`}>
+              <div className="relative size-full">
+                <SlideImage key={p.images[n]} src={p.images[n]} alt={`${p.name}, screen ${n + 1}`} fill sizes="(max-width:1024px) 100vw, 660px" className="object-cover object-top" />
+              </div>
             </div>
-          </Wipe>
+          </div>
           <div className="mt-4 flex justify-center gap-2">
             {p.images.map((src, i) => (
               <button key={src} onClick={() => setN(i)} aria-label={`Show screen ${i + 1}`} aria-pressed={i === n}
@@ -33,7 +36,7 @@ function Row({ p, flip }: { p: Project; flip: boolean }) {
         </div>
       )}
       <div className={has ? "lg:col-span-2" : ""}>
-        <Rise as="h3" delay={0.15} className="text-3xl font-semibold tracking-tight md:text-4xl">{p.name}</Rise>
+        <Heading as="h3" delay={0.1} className="text-3xl font-semibold tracking-tight md:text-4xl">{p.name}</Heading>
         <p className="mt-3 text-xl text-soft">{p.line}</p>
         <h4 className="mt-8 text-sm font-semibold">What I engineered</h4>
         <ul className="mt-3 space-y-3 leading-relaxed text-ink/80">
@@ -47,14 +50,14 @@ function Row({ p, flip }: { p: Project; flip: boolean }) {
         <p className="mt-6 border-t border-black/10 pt-4 text-sm text-soft">{p.tags}</p>
         {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="mt-6 inline-block rounded-full bg-ink px-6 py-2.5 text-white">Visit site</a>}
       </div>
-    </article>
+    </Fade>
   );
 }
 
 export default function Projects({ items }: { items: Project[] }) {
   return (
     <section id="work" className="mx-auto max-w-6xl space-y-28 px-5 py-20">
-      <Rise className="text-center text-4xl font-semibold tracking-tight md:text-6xl">Selected work.</Rise>
+      <Heading className="text-center text-4xl font-semibold tracking-tight md:text-6xl">Selected work.</Heading>
       {items.map((p, i) => <Row key={p.name} p={p} flip={i % 2 === 1} />)}
     </section>
   );

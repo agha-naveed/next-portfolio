@@ -3,7 +3,7 @@ import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import Awards from "@/components/Awards";
 import SiteHeader from "@/components/SiteHeader";
-import { Rise } from "@/components/Reveal";
+import { Heading, SlideGroup } from "@/components/Reveal";
 
 const shots = (dir: string, n: number, ext: string, prefix = "") =>
   Array.from({ length: n }, (_, i) => `/${dir}/${prefix}${i + 1}.${ext}`);
@@ -67,20 +67,20 @@ export default function Home() {
         <section id="about" className="mx-auto max-w-5xl px-5 py-28">
           <Skills />
 
-          <Rise className={`${h2} mt-28`}>Experience.</Rise>
-          <ul className="mt-12 divide-y divide-black/10">
+          <Heading className={`${h2} mt-28`}>Experience.</Heading>
+          <SlideGroup className="mt-12"><ul className="divide-y divide-black/10">
             {jobs.map(([role, org, date]) => (
-              <li key={org} className="grid gap-1 py-6 md:grid-cols-[1fr_auto]">
+              <li key={org} data-slide className="grid gap-1 py-6 md:grid-cols-[1fr_auto]">
                 <div><h3 className="text-xl font-semibold">{role}</h3><p className="text-soft">{org}</p></div>
                 <p className="text-soft">{date}</p>
               </li>
             ))}
-          </ul>
+          </ul></SlideGroup>
           <Awards />
         </section>
 
         <section id="contact" className="bg-mist px-5 py-28 text-center">
-          <Rise className={h2}>Let’s work together.</Rise>
+          <Heading className={h2}>Let’s work together.</Heading>
           <a href="mailto:syednaveedabs@gmail.com" className="mt-8 inline-block break-all text-xl text-blue hover:underline md:text-3xl">syednaveedabs@gmail.com</a>
         </section>
       </main>

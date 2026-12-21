@@ -1,4 +1,4 @@
-import { Rise } from "./Reveal";
+import { Heading, SlideGroup } from "./Reveal";
 
 const years = [
   { year: "2025", wins: [
@@ -14,10 +14,10 @@ const years = [
 export default function Awards() {
   return (
     <section id="awards" className="mx-auto max-w-5xl py-24">
-      <Rise className="text-center text-4xl font-semibold tracking-tight md:text-6xl">Honors.</Rise>
-      <div className="mt-16">
+      <Heading className="text-center text-4xl font-semibold tracking-tight md:text-6xl">Honors.</Heading>
+      <SlideGroup className="mt-16">
         {years.map((y) => (
-          <div key={y.year} className="grid gap-4 border-t border-ink py-10 md:grid-cols-[14rem_1fr]">
+          <div key={y.year} data-slide className="grid gap-4 border-t border-ink py-10 md:grid-cols-[14rem_1fr]">
             <h3 className="text-6xl font-semibold leading-none tracking-tighter md:text-8xl">{y.year}</h3>
             <ul className="divide-y divide-black/10">
               {y.wins.map(([title, event, result]) => (
@@ -34,7 +34,7 @@ export default function Awards() {
             </ul>
           </div>
         ))}
-      </div>
+      </SlideGroup>
     </section>
   );
 }

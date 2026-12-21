@@ -11,10 +11,11 @@ body { background: #fff; color: var(--color-ink); }
 :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* Hidden start states for the GSAP entrances. GSAP removes them (see lib/anim.ts); reduced-motion visitors never get them. */
+/* Hidden start state for the GSAP fades. GSAP removes it (see lib/anim.ts); reduced-motion visitors never get it. */
 @media (prefers-reduced-motion: no-preference) {
   .pre-panel { clip-path: inset(36% 24% 36% 24% round 2rem); }
-  .pre-rise { transform: translateY(115%); }
   .pre-fade { opacity: 0; }
-  .pre-wipe { clip-path: inset(0 0 100% 0); }
+  .pre-img { opacity: 0; }
+  .pre-icons > li { opacity: 0; }
+  .pre-group [data-slide] { opacity: 0; }
 }
