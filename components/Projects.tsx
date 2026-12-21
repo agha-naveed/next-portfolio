@@ -3,8 +3,9 @@ import { useState } from "react";
 import Image from "next/image";
 import { Fade, Heading } from "./Reveal";
 import SlideImage from "./SlideImage";
+import ScrollShot from "./ScrollShot";
 
-export type Project = { name: string; line: string; built: string[]; url: string; tags: string; images: string[]; phone?: boolean; dark?: boolean };
+export type Project = { name: string; line: string; built: string[]; url: string; tags: string; images: string[]; phone?: boolean; dark?: boolean; tall?: boolean };
 
 function Row({ p, flip }: { p: Project; flip: boolean }) {
   const [n, setN] = useState(0);
@@ -19,10 +20,14 @@ function Row({ p, flip }: { p: Project; flip: boolean }) {
                 {[0, 1, 2].map((i) => <span key={i} className="size-2.5 rounded-full bg-black/15" />)}
               </div>
             )}
-            <div className={`relative overflow-hidden ${p.phone ? "mx-auto aspect-[9/19] w-56 rounded-[2rem] border-8 border-ink" : "aspect-[16/10]"}`}>
-              <div className="relative size-full">
-                <SlideImage key={p.images[n]} src={p.images[n]} alt={`${p.name}, screen ${n + 1}`} fill sizes="(max-width:1024px) 100vw, 660px" className="object-cover object-top" />
-              </div>
+            <div className={`relative overflow-hidden ${p.tall ? "scrollshot" : ""} ${p.phone ? "mx-auto aspect-[9/19] w-56 rounded-[2rem] border-8 border-ink" : "aspect-[16/10]"}`}>
+              {p.tall ? (
+                <ScrollShot key={p.images[n]} src={p.images[n]} alt={`${p.name}, screen ${n + 1}`} sizes="(max-width:1024px) 100vw, 660px" />
+              ) : (
+                <div className="relative size-full">
+                  <SlideImage key={p.images[n]} src={p.images[n]} alt={`${p.name}, screen ${n + 1}`} fill sizes="(max-width:1024px) 100vw, 660px" className="object-cover object-top" />
+                </div>
+              )}
             </div>
           </div>
           <div className="mt-4 flex justify-center gap-2">

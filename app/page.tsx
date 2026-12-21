@@ -16,6 +16,13 @@ const projects = [
       "Designed the AI features to keep working with no connection, and sync account data through NeonDB when you are online.",
     ], url: "https://vextor.vercel.app", dark: true,
     images: shots("vextor", 5, "png"), tags: "React, Electron, GoLang, Rust, NeonDB" },
+    { name: "Aura Tech Academy ERP", line: "A web ERP that runs a tech academy.",
+    built: [
+      "Built the web app on the MERN stack: a React front end on an Express and Node.js API, with MongoDB as the database.",
+      "Secured the API with JWT, so every request is tied to a signed-in user.",
+      "Used Recharts to turn academy data into charts, so figures read at a glance instead of as tables.",
+    ], url: "", tall: true,
+    images: shots("aura-erp", 4, "png"), tags: "MongoDB, Express.js, React, Node.js, JWT, Tailwind CSS, Recharts" },
   { name: "EchoUp", line: "A social platform with AI built in.",
     built: [
       "Split the product into a Next.js front end and a FastAPI service that runs the AI features.",

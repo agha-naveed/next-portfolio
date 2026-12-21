@@ -17,10 +17,8 @@ const groups: [string, [string, IconType, string?][]][] = [
   ["Languages", [["JavaScript", SiJavascript, "#e8c500"], ["TypeScript", SiTypescript, "#3178c6"], ["Python", Python, "#3776ab"], ["HTML", SiHtml5, "#e34f26"], ["CSS", SiCss, "#663399"]]],
   ["Frontend, mobile and desktop", [["React", SiReact, "#149eca"], ["Next.js", SiNextdotjs], ["Tailwind CSS", SiTailwindcss, "#06b6d4"], ["Capacitor", IoLogoCapacitor, "#119eff"], ["Electron", SiElectron, "#47848f"]]],
   ["Backend and ORMs", [["Node.js", SiNodedotjs, "#5fa04e"], ["Express.js", SiExpress], ["FastAPI", SiFastapi, "#009688"], ["SQLAlchemy", SiSqlalchemy, "#d71f00"], ["Drizzle ORM", SiDrizzle, "#6b8e00"]]],
-  ["APIs and architecture", [["REST APIs", LuNetwork], ["WebSockets", LuArrowLeftRight], ["JWT", SiJsonwebtokens], ["OAuth 2.0", LuKeyRound], ["RBAC", LuShieldCheck], ["Monolith and microservices", LuBoxes]]],
   ["Data and storage", [["PostgreSQL", SiPostgresql, "#4169e1"], ["MongoDB", SiMongodb, "#47a248"], ["Redis", SiRedis, "#ff4438"], ["Supabase", SiSupabase, "#3fcf8e"], ["Neon", SiNeon, "#00b386"], ["Cloudinary", SiCloudinary, "#3448c5"]]],
   ["Tools and deployment", [["Git", SiGit, "#f05032"], ["GitHub", SiGithub], ["Docker", Docker, "#2496ed"], ["Vercel", SiVercel], ["Railway", SiRailway]]],
-  ["AI and ML", [["LLM APIs", LuSparkles, "#7c3aed"], ["ML model serving", LuServerCog, "#009688"]]],
 ];
 
 export default function Skills() {

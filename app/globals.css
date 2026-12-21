@@ -19,3 +19,6 @@ body { background: #fff; color: var(--color-ink); }
   .pre-icons > li { opacity: 0; }
   .pre-group [data-slide] { opacity: 0; }
 }
+
+/* Without the scroll animation, a long screenshot is scrolled by hand instead. */
+@media (prefers-reduced-motion: reduce) { .scrollshot { overflow-y: auto; } }
